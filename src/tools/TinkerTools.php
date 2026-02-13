@@ -36,7 +36,7 @@ class TinkerTools {
     /**
      * Patterns blocked for basic security. NOT comprehensive - can be bypassed.
      */
-    private const array BLOCKED_PATTERNS = [
+    private const BLOCKED_PATTERNS = [
         '/\bexec\s*\(/i',
         '/\bshell_exec\s*\(/i',
         '/\bsystem\s*\(/i',

@@ -19,17 +19,17 @@ final readonly class LogParser {
     /**
      * Log line format: 2026-01-03 04:01:45 [web.INFO] [category] message
      */
-    private const string LOG_PATTERN = '/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) \[([^.\]]+)\.(\w+)\] \[([^\]]*)\] (.*)$/';
+    private const LOG_PATTERN = '/^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}) \[([^.\]]+)\.(\w+)\] \[([^\]]*)\] (.*)$/';
 
     /**
      * Stack trace frame: #0 /path/to/file.php(123): Class->method()
      */
-    private const string STACK_FRAME_PATTERN = '/^#(\d+)\s+(.+?)\((\d+)\):\s*(.*)$/';
+    private const STACK_FRAME_PATTERN = '/^#(\d+)\s+(.+?)\((\d+)\):\s*(.*)$/';
 
     /**
      * Maximum files to process to avoid performance issues.
      */
-    private const int MAX_FILES = 5;
+    private const MAX_FILES = 5;
 
     public function __construct(
         private string $logPath,

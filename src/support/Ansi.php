@@ -13,40 +13,40 @@ namespace stimmt\craft\Mcp\support;
  */
 final class Ansi {
     // Colors
-    public const string RED = "\033[31m";
+    public const RED = "\033[31m";
 
-    public const string GREEN = "\033[32m";
+    public const GREEN = "\033[32m";
 
-    public const string YELLOW = "\033[33m";
+    public const YELLOW = "\033[33m";
 
-    public const string BLUE = "\033[34m";
+    public const BLUE = "\033[34m";
 
-    public const string MAGENTA = "\033[35m";
+    public const MAGENTA = "\033[35m";
 
-    public const string CYAN = "\033[36m";
+    public const CYAN = "\033[36m";
 
-    public const string WHITE = "\033[37m";
+    public const WHITE = "\033[37m";
 
-    public const string GRAY = "\033[90m";
+    public const GRAY = "\033[90m";
 
     // Styles
-    public const string BOLD = "\033[1m";
+    public const BOLD = "\033[1m";
 
-    public const string DIM = "\033[2m";
+    public const DIM = "\033[2m";
 
-    public const string ITALIC = "\033[3m";
+    public const ITALIC = "\033[3m";
 
-    public const string UNDERLINE = "\033[4m";
+    public const UNDERLINE = "\033[4m";
 
     // Reset
-    public const string RESET = "\033[0m";
+    public const RESET = "\033[0m";
 
     // Symbols
-    public const string PROMPT = '>';
+    public const PROMPT = '>';
 
-    public const string RESULT = '=';
+    public const RESULT = '=';
 
-    public const string ERROR = '!';
+    public const ERROR = '!';
 
     /**
      * Wrap text in dim style.

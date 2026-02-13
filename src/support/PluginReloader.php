@@ -22,7 +22,7 @@ use yii\helpers\Inflector;
  * @author Max van Essen <support@stimmt.digital>
  */
 final class PluginReloader {
-    private const array PLUGINS_SERVICE_PROPERTIES = [
+    private const PLUGINS_SERVICE_PROPERTIES = [
         '_storedPluginInfo' => [],
         '_pluginsLoaded' => false,
         '_loadingPlugins' => false,

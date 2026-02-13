@@ -36,7 +36,7 @@ final class ToolRegistry {
     /**
      * Core tool classes bundled with this plugin.
      */
-    private const array CORE_TOOLS = [
+    private const CORE_TOOLS = [
         AssetTools::class,
         BackupTools::class,
         CategoryTools::class,

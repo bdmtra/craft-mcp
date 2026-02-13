@@ -27,7 +27,7 @@ use stimmt\craft\Mcp\support\SafeResourceExecution;
  * @author Max van Essen <support@stimmt.digital>
  */
 final class EntryResources {
-    private const int DEFAULT_LIMIT = 50;
+    private const DEFAULT_LIMIT = 50;
 
     /**
      * Get entries from a specific section.

@@ -25,7 +25,7 @@ final class PromptRegistry {
      * Core prompt classes bundled with this plugin.
      * @var string[]
      */
-    private const array CORE_PROMPTS = [
+    private const CORE_PROMPTS = [
         ContentPrompts::class,
         EntryPrompts::class,
         SchemaPrompts::class,

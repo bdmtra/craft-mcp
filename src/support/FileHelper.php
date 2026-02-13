@@ -13,7 +13,7 @@ final class FileHelper {
     /**
      * Default chunk size for reading files (8KB).
      */
-    private const int CHUNK_SIZE = 8192;
+    private const CHUNK_SIZE = 8192;
 
     /**
      * Read the last N lines from a file efficiently.

@@ -18,11 +18,11 @@ use yii\db\ActiveRecord;
  * @author Max van Essen <support@stimmt.digital>
  */
 final class Serializer {
-    private const int MAX_DEPTH = 5;
+    private const MAX_DEPTH = 5;
 
-    private const int MAX_ARRAY_ITEMS = 100;
+    private const MAX_ARRAY_ITEMS = 100;
 
-    private const int MAX_QUERY_PREVIEW = 10;
+    private const MAX_QUERY_PREVIEW = 10;
 
     /**
      * Serialize any value to JSON-safe format with depth tracking.

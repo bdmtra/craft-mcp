@@ -27,7 +27,7 @@ final class ResourceRegistry {
      * Core resource classes bundled with this plugin.
      * @var string[]
      */
-    private const array CORE_RESOURCES = [
+    private const CORE_RESOURCES = [
         ConfigResources::class,
         EntryResources::class,
         SchemaResources::class,

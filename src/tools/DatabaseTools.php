@@ -118,7 +118,7 @@ class DatabaseTools {
     /**
      * Blocked SQL keywords.
      */
-    private const array BLOCKED_SQL_KEYWORDS = [
+    private const BLOCKED_SQL_KEYWORDS = [
         'INSERT', 'UPDATE', 'DELETE', 'DROP', 'TRUNCATE',
         'ALTER', 'CREATE', 'GRANT', 'REVOKE', 'INTO OUTFILE',
     ];

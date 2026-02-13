@@ -8,11 +8,11 @@ namespace stimmt\craft\Mcp\installer;
  * Detects the development environment type (DDEV or native PHP).
  */
 final readonly class EnvironmentDetector {
-    public const string DDEV = 'ddev';
+    public const DDEV = 'ddev';
 
-    public const string NATIVE = 'native';
+    public const NATIVE = 'native';
 
-    private const array DDEV_BINARY_PATHS = [
+    private const DDEV_BINARY_PATHS = [
         '/usr/local/bin/ddev',
         '/opt/homebrew/bin/ddev',
         '/home/linuxbrew/.linuxbrew/bin/ddev',
