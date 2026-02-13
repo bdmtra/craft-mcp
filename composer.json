@@ -32,7 +32,7 @@
     ],
     "require": {
         "php": "^8.2",
-        "craftcms/cms": "^4.0",
+        "craftcms/cms": "^5.9",
         "mcp/sdk": "^0.2"
     },
     "require-dev": {
