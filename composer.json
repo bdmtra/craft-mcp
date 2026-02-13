@@ -1,20 +1,24 @@
 {
-    "name": "stimmt/craft-mcp",
-    "description": "MCP (Model Context Protocol) server for Craft CMS",
+    "name": "bdmtra/craft-mcp",
+    "description": "MCP (Model Context Protocol) server for Craft CMS 4 (fork of stimmt/craft-mcp)",
     "type": "craft-plugin",
     "license": "MIT",
     "authors": [
         {
             "name": "Max van Essen",
             "email": "support@stimmt.digital",
-            "homepage": "https://github.com/vanEssenMax"
+            "homepage": "https://github.com/vanEssenMax",
+            "role": "Original Author"
+        },
+        {
+            "name": "bdmtra",
+            "homepage": "https://github.com/bdmtra"
         }
     ],
-    "homepage": "https://stimmt.digital",
+    "homepage": "https://github.com/bdmtra/craft-mcp",
     "support": {
-        "email": "support@stimmt.digital",
-        "issues": "https://github.com/stimmtdigital/craft-mcp/issues",
-        "source": "https://github.com/stimmtdigital/craft-mcp"
+        "issues": "https://github.com/bdmtra/craft-mcp/issues",
+        "source": "https://github.com/bdmtra/craft-mcp"
     },
     "keywords": [
         "craftcms",
@@ -53,7 +57,7 @@
         "handle": "mcp",
         "name": "Craft MCP",
         "developer": "Stimmt Digital",
-        "documentationUrl": "https://github.com/stimmtdigital/craft-mcp",
+        "documentationUrl": "https://github.com/bdmtra/craft-mcp",
         "class": "stimmt\\craft\\Mcp\\Mcp"
     },
     "bin": ["bin/mcp-server"],
