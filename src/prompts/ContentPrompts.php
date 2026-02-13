@@ -11,7 +11,7 @@ use craft\elements\Entry;
 use craft\models\Section;
 use craft\models\Volume;
 use craft\services\Config;
-use craft\services\Entries;
+use craft\services\Sections;
 use craft\services\Fields;
 use craft\services\Volumes;
 use Mcp\Capability\Attribute\McpPrompt;
@@ -36,11 +36,11 @@ final class ContentPrompts {
     )]
     #[McpPromptMeta(category: PromptCategory::CONTENT)]
     public function contentHealthAnalysis(): array {
-        /** @var Entries $entriesService */
-        $entriesService = Craft::$app->getEntries();
+        /** @var Sections $sectionsService */
+        $sectionsService = Craft::$app->getSections();
 
         /** @var Section[] $sections */
-        $sections = $entriesService->getAllSections();
+        $sections = $sectionsService->getAllSections();
 
         /** @var list<array{section: string, name: string, live: int, disabled: int, pending: int, expired: int, drafts: int, total: int, lastUpdated: string|null}> $healthData */
         $healthData = array_values(array_map($this->buildSectionHealthData(...), $sections));
@@ -232,11 +232,11 @@ PROMPT);
      * @return list<array{handle: string, name: string, type: string, entryCount: int, hasUris: bool}>
      */
     private function buildSectionAuditData(): array {
-        /** @var Entries $entriesService */
-        $entriesService = Craft::$app->getEntries();
+        /** @var Sections $sectionsService */
+        $sectionsService = Craft::$app->getSections();
 
         /** @var Section[] $sections */
-        $sections = $entriesService->getAllSections();
+        $sections = $sectionsService->getAllSections();
 
         return array_values(array_map(
             fn (Section $section): array => [

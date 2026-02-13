@@ -8,7 +8,7 @@ use Craft;
 use craft\base\FieldInterface;
 use craft\models\EntryType;
 use craft\models\Section;
-use craft\services\Entries;
+use craft\services\Sections;
 use ReflectionClass;
 
 /**
@@ -45,11 +45,11 @@ final class SchemaHelper {
      * @return list<array{section: Section, entryType: EntryType}>
      */
     public static function getAllEntryTypes(): array {
-        /** @var Entries $entriesService */
-        $entriesService = Craft::$app->getEntries();
+        /** @var Sections $sectionsService */
+        $sectionsService = Craft::$app->getSections();
 
         /** @var Section[] $sections */
-        $sections = $entriesService->getAllSections();
+        $sections = $sectionsService->getAllSections();
 
         if ($sections === []) {
             return [];

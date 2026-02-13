@@ -8,7 +8,7 @@ use Craft;
 use craft\base\FieldInterface;
 use craft\models\EntryType;
 use craft\models\Section;
-use craft\services\Entries;
+use craft\services\Sections;
 use craft\services\Fields;
 use Mcp\Capability\Attribute\CompletionProvider;
 use Mcp\Capability\Attribute\McpPrompt;
@@ -41,11 +41,11 @@ final class SchemaPrompts {
         string $section,
     ): array {
         return SafePromptExecution::run(function () use ($section): array {
-            /** @var Entries $entriesService */
-            $entriesService = Craft::$app->getEntries();
+            /** @var Sections $sectionsService */
+            $sectionsService = Craft::$app->getSections();
 
             /** @var Section|null $sectionObj */
-            $sectionObj = $entriesService->getSectionByHandle($section);
+            $sectionObj = $sectionsService->getSectionByHandle($section);
 
             if ($sectionObj === null) {
                 throw new PromptGetException("The section '{$section}' was not found.");
@@ -190,11 +190,11 @@ PROMPT);
      * Build JSON for the complete content model.
      */
     private function buildContentModelJson(): string {
-        /** @var Entries $entriesService */
-        $entriesService = Craft::$app->getEntries();
+        /** @var Sections $sectionsService */
+        $sectionsService = Craft::$app->getSections();
 
         /** @var Section[] $sections */
-        $sections = $entriesService->getAllSections();
+        $sections = $sectionsService->getAllSections();
 
         $model = array_values(array_map(
             $this->buildSectionSummary(...),

@@ -63,7 +63,7 @@ class CraftTools {
     #[McpToolMeta(category: ToolCategory::SCHEMA)]
     public function listSections(?RequestContext $context = null): array {
         return SafeExecution::run(function (): array {
-            $sectionsService = Craft::$app->getEntries();
+            $sectionsService = Craft::$app->getSections();
             $allSections = $sectionsService->getAllSections();
 
             $sections = array_map(

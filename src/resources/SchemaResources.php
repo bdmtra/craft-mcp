@@ -8,7 +8,7 @@ use Craft;
 use craft\base\FieldInterface;
 use craft\models\EntryType;
 use craft\models\Section;
-use craft\services\Entries;
+use craft\services\Sections;
 use craft\services\Fields;
 use Mcp\Capability\Attribute\CompletionProvider;
 use Mcp\Capability\Attribute\McpResource;
@@ -40,11 +40,11 @@ final class SchemaResources {
     )]
     #[McpResourceMeta(category: ResourceCategory::SCHEMA)]
     public function allSections(): array {
-        /** @var Entries $entriesService */
-        $entriesService = Craft::$app->getEntries();
+        /** @var Sections $sectionsService */
+        $sectionsService = Craft::$app->getSections();
 
         /** @var Section[] $sections */
-        $sections = $entriesService->getAllSections();
+        $sections = $sectionsService->getAllSections();
 
         return [
             'sections' => array_values(array_map($this->buildSectionSummary(...), $sections)),
@@ -92,11 +92,11 @@ final class SchemaResources {
         string $handle,
     ): array {
         return SafeResourceExecution::run(function () use ($handle): array {
-            /** @var Entries $entriesService */
-            $entriesService = Craft::$app->getEntries();
+            /** @var Sections $sectionsService */
+            $sectionsService = Craft::$app->getSections();
 
             /** @var Section|null $section */
-            $section = $entriesService->getSectionByHandle($handle);
+            $section = $sectionsService->getSectionByHandle($handle);
 
             if ($section === null) {
                 throw new ResourceReadException("Section '{$handle}' not found");

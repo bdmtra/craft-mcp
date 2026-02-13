@@ -8,7 +8,7 @@ use Craft;
 use craft\elements\Entry;
 use craft\models\EntryType;
 use craft\models\Section;
-use craft\services\Entries;
+use craft\services\Sections;
 use Mcp\Capability\Attribute\CompletionProvider;
 use Mcp\Capability\Attribute\McpPrompt;
 use Mcp\Exception\PromptGetException;
@@ -42,11 +42,11 @@ final class EntryPrompts {
         ?string $entryType = null,
     ): array {
         return SafePromptExecution::run(function () use ($section, $entryType): array {
-            /** @var Entries $entriesService */
-            $entriesService = Craft::$app->getEntries();
+            /** @var Sections $sectionsService */
+            $sectionsService = Craft::$app->getSections();
 
             /** @var Section|null $sectionObj */
-            $sectionObj = $entriesService->getSectionByHandle($section);
+            $sectionObj = $sectionsService->getSectionByHandle($section);
 
             if ($sectionObj === null) {
                 throw new PromptGetException("The section '{$section}' was not found.");
@@ -91,11 +91,11 @@ PROMPT);
         string $section,
     ): array {
         return SafePromptExecution::run(function () use ($section): array {
-            /** @var Entries $entriesService */
-            $entriesService = Craft::$app->getEntries();
+            /** @var Sections $sectionsService */
+            $sectionsService = Craft::$app->getSections();
 
             /** @var Section|null $sectionObj */
-            $sectionObj = $entriesService->getSectionByHandle($section);
+            $sectionObj = $sectionsService->getSectionByHandle($section);
 
             if ($sectionObj === null) {
                 throw new PromptGetException("The section '{$section}' was not found.");
@@ -136,11 +136,11 @@ PROMPT);
         string $section,
     ): array {
         return SafePromptExecution::run(function () use ($section): array {
-            /** @var Entries $entriesService */
-            $entriesService = Craft::$app->getEntries();
+            /** @var Sections $sectionsService */
+            $sectionsService = Craft::$app->getSections();
 
             /** @var Section|null $sectionObj */
-            $sectionObj = $entriesService->getSectionByHandle($section);
+            $sectionObj = $sectionsService->getSectionByHandle($section);
 
             if ($sectionObj === null) {
                 throw new PromptGetException("The section '{$section}' was not found.");

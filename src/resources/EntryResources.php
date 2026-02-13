@@ -11,7 +11,7 @@ use craft\elements\db\ElementQuery;
 use craft\elements\Entry;
 use craft\models\EntryType;
 use craft\models\Section;
-use craft\services\Entries;
+use craft\services\Sections;
 use DateTime;
 use Mcp\Capability\Attribute\CompletionProvider;
 use Mcp\Capability\Attribute\McpResourceTemplate;
@@ -112,11 +112,11 @@ final class EntryResources {
         string $section,
     ): array {
         return SafeResourceExecution::run(function () use ($section): array {
-            /** @var Entries $entriesService */
-            $entriesService = Craft::$app->getEntries();
+            /** @var Sections $sectionsService */
+            $sectionsService = Craft::$app->getSections();
 
             /** @var Section|null $sectionObj */
-            $sectionObj = $entriesService->getSectionByHandle($section);
+            $sectionObj = $sectionsService->getSectionByHandle($section);
 
             if ($sectionObj === null) {
                 throw new ResourceReadException("Section '{$section}' not found");
@@ -133,10 +133,10 @@ final class EntryResources {
      * Check if a section exists.
      */
     private function sectionExists(string $section): bool {
-        /** @var Entries $entriesService */
-        $entriesService = Craft::$app->getEntries();
+        /** @var Sections $sectionsService */
+        $sectionsService = Craft::$app->getSections();
 
-        return $entriesService->getSectionByHandle($section) !== null;
+        return $sectionsService->getSectionByHandle($section) !== null;
     }
 
     /**

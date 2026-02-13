@@ -6,7 +6,7 @@ namespace stimmt\craft\Mcp\completions;
 
 use Craft;
 use craft\models\Section;
-use craft\services\Entries;
+use craft\services\Sections;
 
 /**
  * Provides completion values for section handles.
@@ -18,11 +18,11 @@ final class SectionHandleProvider extends CraftCompletionProvider {
      * @return string[]
      */
     protected function fetchValues(): array {
-        /** @var Entries $entriesService */
-        $entriesService = Craft::$app->getEntries();
+        /** @var Sections $sectionsService */
+        $sectionsService = Craft::$app->getSections();
 
         /** @var Section[] $sections */
-        $sections = $entriesService->getAllSections();
+        $sections = $sectionsService->getAllSections();
 
         return array_values(array_map(
             fn (Section $section): string => $section->handle ?? '',

@@ -237,7 +237,7 @@ class SystemTools {
             }
 
             // Get routes from sections (entry URLs)
-            $sectionRoutes = $this->extractSectionRoutes(Craft::$app->getEntries()->getAllSections());
+            $sectionRoutes = $this->extractSectionRoutes(Craft::$app->getSections()->getAllSections());
             $routes = array_merge($routes, $sectionRoutes);
 
             // Get routes from categories

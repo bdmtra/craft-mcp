@@ -104,7 +104,7 @@ class EntryTools {
         ?RequestContext $context = null,
     ): array {
         return SafeExecution::run(function () use ($section, $type, $title, $slug, $fields): array {
-            $sectionModel = Craft::$app->getEntries()->getSectionByHandle($section);
+            $sectionModel = Craft::$app->getSections()->getSectionByHandle($section);
             if ($sectionModel === null) {
                 throw new ToolCallException("Section '{$section}' not found");
             }
