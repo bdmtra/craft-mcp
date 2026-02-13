@@ -254,7 +254,7 @@ PROMPT);
      * Check if a section has URLs configured.
      */
     private function sectionHasUrls(Section $section): bool {
-        return array_any($section->getSiteSettings(), fn ($settings): bool => $settings->hasUrls);
+        return count(array_filter($section->getSiteSettings(), fn ($settings): bool => $settings->hasUrls)) > 0;
     }
 
     /**

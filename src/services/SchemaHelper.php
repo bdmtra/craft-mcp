@@ -70,7 +70,7 @@ final class SchemaHelper {
     public static function entryTypeHasField(EntryType $entryType, string $fieldHandle): bool {
         $fields = $entryType->getFieldLayout()->getCustomFields();
 
-        return array_any($fields, fn (FieldInterface $field): bool => $field->handle === $fieldHandle);
+        return count(array_filter($fields, fn (FieldInterface $field): bool => $field->handle === $fieldHandle)) > 0;
     }
 
     /**
@@ -148,7 +148,7 @@ final class SchemaHelper {
      * Check if a section has URLs configured in any site.
      */
     private static function getSectionHasUrls(Section $section): bool {
-        return array_any($section->getSiteSettings(), fn ($settings): bool => $settings->hasUrls);
+        return count(array_filter($section->getSiteSettings(), fn ($settings): bool => $settings->hasUrls)) > 0;
     }
 
     /**

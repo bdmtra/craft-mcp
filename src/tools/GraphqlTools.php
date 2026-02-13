@@ -222,7 +222,7 @@ class GraphqlTools {
             return false;
         }
 
-        return array_any($schemas, fn (array $schema) => ($schema['id'] ?? null) === $id);
+        return count(array_filter($schemas, fn (array $schema) => ($schema['id'] ?? null) === $id)) > 0;
     }
 
     /**
