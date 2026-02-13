@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace stimmt\craft\Mcp\models;
 
 use craft\base\Model;
+
 /**
  * MCP Plugin Settings.
  *

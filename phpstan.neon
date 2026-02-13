@@ -19,8 +19,15 @@ parameters:
         # SafeExecution template type inference in closures with complex operations
         - identifier: argument.unresolvableType
         # Craft's service locator methods (Craft::$app->getVolumes(), etc.)
-        - '#Call to an undefined method yii\\console\\Application\|yii\\web\\Application::#'
-        - '#Call to an undefined method yii\\db\\Schema::findIndexes#'
+        - '#Call to an undefined method yii\\console\\Application\|yii\\web\\Application.*::#'
+        - '#Call to an undefined method yii\\db\\Schema.*::findIndexes#'
+        # Craft 4 interface properties accessed on base interfaces (handle, instructions, searchable, hasUrls)
+        - '#Access to an undefined property craft\\base\\FieldInterface::#'
+        - '#Access to an undefined property craft\\base\\FsInterface::#'
+        # method_exists/is_object checks that Craft 4 resolves differently
+        - identifier: function.alreadyNarrowedType
+        # Strict comparisons that Craft 4 types resolve differently
+        - identifier: notIdentical.alwaysTrue
         # PsySH optional dependency
         - '#Psy\\#'
         # Commerce is optional - tools check availability at runtime
