@@ -71,7 +71,7 @@ class CraftTools {
                     'id' => $section->id,
                     'handle' => $section->handle,
                     'name' => $section->name,
-                    'type' => is_string($section->type) ? $section->type : $section->type->value,
+                    'type' => $section->type,
                     'entryTypes' => array_map(
                         fn ($entryType) => [
                             'id' => $entryType->id,
