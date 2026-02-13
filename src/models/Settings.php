@@ -5,8 +5,6 @@ declare(strict_types=1);
 namespace stimmt\craft\Mcp\models;
 
 use craft\base\Model;
-use Override;
-
 /**
  * MCP Plugin Settings.
  *
@@ -34,7 +32,6 @@ class Settings extends Model {
     /**
      * @return array<int, array<int|string, mixed>>
      */
-    #[Override]
     public function defineRules(): array {
         return [
             [['enabled', 'enableDangerousTools'], 'boolean'],

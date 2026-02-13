@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace stimmt\craft\Mcp\installer\clients;
 
-use Override;
-
 /**
  * MCP client configuration for Claude Desktop.
  *
@@ -33,7 +31,6 @@ final class ClaudeDesktopClient extends AbstractMcpClient {
         };
     }
 
-    #[Override]
     public function requiresAbsolutePaths(): bool {
         return true;
     }

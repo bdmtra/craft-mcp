@@ -9,7 +9,6 @@ use craft\console\Controller;
 use craft\helpers\Console;
 use Exception;
 use JsonException;
-use Override;
 use stimmt\craft\Mcp\installer\clients\ClaudeCodeClient;
 use stimmt\craft\Mcp\installer\clients\ClaudeDesktopClient;
 use stimmt\craft\Mcp\installer\clients\CursorClient;
@@ -41,7 +40,6 @@ class InstallController extends Controller {
     /**
      * @inheritdoc
      */
-    #[Override]
     public function options($actionID): array {
         $options = parent::options($actionID);
 
@@ -56,7 +54,6 @@ class InstallController extends Controller {
     /**
      * @inheritdoc
      */
-    #[Override]
     public function optionAliases(): array {
         return [
             'e' => 'environment',

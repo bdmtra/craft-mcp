@@ -8,7 +8,6 @@ use Craft;
 use craft\base\Model;
 use craft\base\Plugin as BasePlugin;
 use craft\services\Path;
-use Override;
 use stimmt\craft\Mcp\events\RegisterPromptsEvent;
 use stimmt\craft\Mcp\events\RegisterResourcesEvent;
 use stimmt\craft\Mcp\events\RegisterToolsEvent;
@@ -73,14 +72,12 @@ class Mcp extends BasePlugin {
     /**
      * @return array{components: array<string, mixed>}
      */
-    #[Override]
     public static function config(): array {
         return [
             'components' => [],
         ];
     }
 
-    #[Override]
     public function init(): void {
         parent::init();
 
