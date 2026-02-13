@@ -11,7 +11,7 @@ return RectorConfig::configure()
     ->withPaths([
         __DIR__ . '/src',
     ])
-    ->withPhpSets(php85: true)
+    ->withPhpSets(php82: true)
     ->withSets([
         // Early returns - converts nested ifs to guard clauses
         SetList::EARLY_RETURN,
